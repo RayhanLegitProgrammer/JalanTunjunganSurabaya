@@ -5,16 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Explore Tunjungan - Jantung Sejarah & Modernitas Surabaya</title>
 
-    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Menghubungkan ke file CSS eksternal -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- NAVBAR -->
+    <div class="welcome-screen" id="welcome-screen" aria-hidden="true">
+        <div class="welcome-inner">
+            <span class="welcome-eyebrow">Surabaya Heritage &amp; Modernity</span>
+            <h2 class="welcome-title">Welcome To <span>Explore Tunjungan</span></h2>
+            <div class="welcome-line"><span></span></div>
+        </div>
+    </div>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
     <header class="navbar" id="navbar">
         <div class="container nav-container">
             <div class="brand-group">
@@ -44,7 +51,6 @@
         </div>
     </header>
 
-    <!-- HERO SECTION -->
     <section id="beranda" class="hero">
         <div class="hero-slider" id="hero-slider">
             <div class="hero-slide active" style="background-image: url('Photo/sore_with_tunjungan.jpg');"></div>
@@ -63,7 +69,6 @@
         </div>
     </section>
 
-    <!-- ABOUT / OVERVIEW SECTION -->
     <section id="tentang" class="section about-section">
         <div class="container about-grid">
             <div class="about-text">
@@ -78,24 +83,6 @@
                 <p>
                     "Mau diulang ratusan kali pun tunjungan dan kamu akan selalu ada di hatiku"
                 </p>
-                <div class="about-features">
-                    <div class="feature-item">
-                        <span class="feature-dot"></span>
-                        <span>Arsitektur Heritage Terawat</span>
-                    </div>
-                    <div class="feature-item">
-                        <span class="feature-dot"></span>
-                        <span>Pusat Kuliner & Kopi Lokal</span>
-                    </div>
-                    <div class="feature-item">
-                        <span class="feature-dot"></span>
-                        <span>Spot Foto & Street Art Estetik</span>
-                    </div>
-                </div>
-                <a href="#kuliner" class="btn btn-primary about-cta">
-                    <span class="btn-text">Lihat Spot Populer</span>
-                    <span class="btn-icon">→</span>
-                </a>
             </div>
 
             <div class="about-image-wrapper" id="tunjunganSlider">
@@ -117,7 +104,6 @@
         </div>
     </section>
 
-    <!-- HISTORY SECTION -->
     <section id="sejarah" class="section history-section">
         <div class="container">
             <div class="section-header center">
@@ -168,7 +154,6 @@
         </div>
     </section>
 
-    <!-- CULINARY & ATTRACTION SECTION -->
     <section id="kuliner" class="section culinary-section">
         <div class="container">
             <div class="section-header">
@@ -176,63 +161,48 @@
                     <span class="section-subtitle">Eksplorasi Rasa & Sudut Kota</span>
                     <h2 class="section-title">Kuliner & Daya Tarik Populer</h2>
                 </div>
-                <div class="filter-buttons">
-                    <button class="filter-btn active" data-filter="all">Semua</button>
-                    <button class="filter-btn" data-filter="kuliner">Kuliner</button>
-                    <button class="filter-btn" data-filter="wisata">Spot Wisata</button>
-                </div>
             </div>
 
             <div class="cards-grid" id="cards-container">
-                <!-- Card 1 -->
                 <article class="card item-card" data-category="wisata">
                     <div class="card-img-wrap">
                         <img src="Photo/sore_with_tunjungan.jpg" alt="Kawasan Tunjungan Sore Hari" loading="lazy">
-                        <span class="card-badge">Bangunan Bersejarah</span>
                     </div>
                     <div class="card-body">
                         <div class="card-meta">
-                            <span class="card-category-tag">Wisata</span>
                         </div>
                         <h3>Kawasan Tunjungan & Siola</h3>
-                        <p>Ikon bangunan bersejarah dan ruangan publik Jalan Tunjungan yang membuat mata terpukau akan keindahannya</p>
+                        <p>Mengeksplore bangunan bangunan bersejarah di Jalan Tunjungan</p>
                     </div>
                 </article>
 
-                <!-- Card 2 -->
                 <article class="card item-card" data-category="kuliner">
                     <div class="card-img-wrap">
                         <img src="Photo/Ahpektunjungan.jpg" alt="Suasana Malam dan Kuliner Tunjungan" loading="lazy">
-                        <span class="card-badge">Kuliner & Malam</span>
                     </div>
                     <div class="card-body">
                         <div class="card-meta">
-                            <span class="card-category-tag">Kuliner</span>
                         </div>
                         <h3>Kuliner & Tempat Hangout</h3>
-                        <p>Nikmati kuliner yang ada pada JL Tunjungan seperti cafe,restoran ataupun aneka jajanan di sekitar Jalan Tunjungan</p>
+                        <p>Menikmati banyaknya kuliner yang ada pada jalan tunjungan yang dapat membuat anda kenyang.</p>
                     </div>
                 </article>
 
-                <!-- Card 3 -->
                 <article class="card item-card" data-category="wisata">
                     <div class="card-img-wrap">
                         <img src="Photo/TunjunganAestheticPagi.jpg" alt="Koridor Jalan Tunjungan Siang Hari" loading="lazy">
-                        <span class="card-badge">Spot Foto</span>
                     </div>
                     <div class="card-body">
                         <div class="card-meta">
-                            <span class="card-category-tag">Wisata</span>
                         </div>
                         <h3>Koridor & Arsitektur Kota</h3>
-                        <p>Menyusuri fasad bangunan lawas dan sudut trotoar yang estetik, siap bikin galeri HP cepat penuh asal tetap gantian sama pengunjung lain.</p>
+                        <p>Spot foto menarik pada Jalan Tunjungan yang siap membanjiri galeri anda</p>
                     </div>
                 </article>
             </div>
         </div>
     </section>
 
-   <!-- PHOTO GALLERY SECTION -->
     <section id="galeri" class="section gallery-section">
         <div class="container">
             <div class="section-header center">
@@ -242,7 +212,6 @@
             </div>
 
             <div class="gallery-grid">
-                <!-- Item 1: Baris 1 (Kolom 1 & 2) -->
                 <div class="gallery-item gallery-large">
                     <img src="Photo/potret_malam.jpg" alt="Potret Malam Tunjungan" loading="lazy">
                     <div class="gallery-overlay">
@@ -250,7 +219,6 @@
                     </div>
                 </div>
 
-                <!-- Item 2: Baris 1 (Kolom 3) -->
                 <div class="gallery-item">
                     <img src="Photo/pagi_with_tunjungan.jpg" alt="Siang Hari Tunjungan" loading="lazy">
                     <div class="gallery-overlay">
@@ -258,7 +226,6 @@
                     </div>
                 </div>
 
-                <!-- Item 3: Baris 2 (Kolom 1) -->
                 <div class="gallery-item">
                     <img src="Photo/sore_with_tunjungan.jpg" alt="Golden Hour Tunjungan" loading="lazy">
                     <div class="gallery-overlay">
@@ -266,7 +233,6 @@
                     </div>
                 </div>
 
-                <!-- Item 4: Baris 2 (Kolom 2) -->
                 <div class="gallery-item">
                     <img src="Photo/malam_with_tunjungan.jpg" alt="Malam Hari Tunjungan" loading="lazy">
                     <div class="gallery-overlay">
@@ -274,7 +240,6 @@
                     </div>
                 </div>
 
-                <!-- Item 5: Baris 2 & 3 (Kolom 3 - Memanjang ke bawah) -->
                 <div class="gallery-item gallery-tall">
                     <img src="Photo/jalan tunjungan malam (1).jpg" alt="Malam Hari Tunjungan" loading="lazy">
                     <div class="gallery-overlay">
@@ -282,7 +247,6 @@
                     </div>
                 </div>
 
-                <!-- Item 6: Baris 3 (Kolom 1 & 2 - Mengisi sisa ruang bawah kiri-tengah) -->
                 <div class="gallery-item gallery-large">
                     <img src="Photo/surabaya street.jpg" alt="Potret Aesthetic Tunjungan" loading="lazy">
                     <div class="gallery-overlay">
@@ -308,8 +272,7 @@
                     </div>
                 </div>
     </section>
-    
-    <!-- VISITOR GUIDE SECTION -->
+
     <section id="panduan" class="section guide-section">
         <div class="container">
             <div class="section-header center">
@@ -359,10 +322,8 @@
         </div>
     </section>
 
-    <!-- BACK TO TOP BUTTON -->
     <button class="back-to-top" id="back-to-top" aria-label="Kembali ke atas">↑</button>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="container footer-content">
             <div class="footer-brand">
@@ -394,7 +355,6 @@
         </div>
     </footer>
 
-    <!-- Menghubungkan ke file JavaScript eksternal -->
     <script src="script.js"></script>
 </body>
 </html>

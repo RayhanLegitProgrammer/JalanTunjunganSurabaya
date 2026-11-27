@@ -1,8 +1,5 @@
-/* =========================================
-   VARIABEL WARNA, FONT & RADIUS
-   ========================================= */
+
 :root {
-    /* Palet Warna Golden Hour / Sunset */
     --bg-main: #161210;
     --bg-secondary: #33221C;
     --text-title: #FFF5EB;
@@ -10,25 +7,19 @@
     --accent-start: #FF7E36;
     --accent-end: #FFB347;
 
-    /* Border 1px solid */
     --border-secondary: #4A332B;
     --border-dark: #241D1A;
     --border-hover: #FFB347;
 
-    /* Tipografi: Judul & Subjudul = Sans-Serif | Teks = Inter */
     --font-heading: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     --font-body: 'Inter', sans-serif;
 
-    /* Border Radius */
     --radius-btn: 12px;
     --radius-img: 12px;
     --radius-card: 16px;
     --radius-section: 20px;
 }
 
-/* =========================================
-   RESET & PENGATURAN DASAR
-   ========================================= */
 *,
 *::before,
 *::after {
@@ -49,7 +40,6 @@ body {
     overflow-x: hidden;
 }
 
-/* Judul & Subjudul menggunakan Sans-Serif */
 h1, h2, h3, h4,
 .brand-logo,
 .hero-title,
@@ -71,7 +61,6 @@ h1, h2, h3, h4,
     color: var(--accent-start);
 }
 
-/* Teks & Elemen UI menggunakan Inter */
 p, a, button, li, span, div,
 .hero-description,
 .section-desc,
@@ -101,9 +90,6 @@ ul {
     margin: 0 auto;
 }
 
-/* =========================================
-   NAVBAR
-   ========================================= */
 .navbar {
     position: fixed;
     top: 0;
@@ -236,9 +222,6 @@ ul {
     transition: 0.3s;
 }
 
-/* =========================================
-   HERO SECTION (SLIDER SIANG - SORE - MALAM)
-   ========================================= */
 .hero {
     position: relative;
     min-height: 100vh;
@@ -380,9 +363,6 @@ ul {
     border-color: var(--border-hover);
 }
 
-/* =========================================
-   SECTION UMUM
-   ========================================= */
 .section {
     padding: 90px 0;
 }
@@ -422,9 +402,6 @@ ul {
     font-size: 1rem;
 }
 
-/* =========================================
-   ABOUT SECTION & SLIDER
-   ========================================= */
 .about-grid {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
@@ -551,9 +528,6 @@ ul {
     transition: opacity 0.25s ease;
 }
 
-/* =========================================
-   HISTORY TIMELINE SECTION
-   ========================================= */
 .timeline {
     position: relative;
     max-width: 960px;
@@ -637,9 +611,6 @@ ul {
     margin-bottom: 8px;
 }
 
-/* =========================================
-   CULINARY & SPOT SECTION
-   ========================================= */
 .filter-buttons {
     display: flex;
     gap: 10px;
@@ -693,7 +664,7 @@ ul {
     width: 100%;
     height: 200px;
     object-fit: cover;
-    object-position: center 90%; /* <-- Tambahkan di baris 699 */
+    object-position: center 90%; 
     border-radius: var(--radius-img);
     border: 1px solid var(--border-secondary);
     display: block;
@@ -737,13 +708,10 @@ ul {
     margin-bottom: 8px;
 }
 
-/* =========================================
-   GALLERY SECTION
-   ========================================= */
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 260px; /* Tinggi dasar 1 baris (termasuk padding card) */
+    grid-auto-rows: 260px; 
     gap: 18px;
 }
 
@@ -774,7 +742,7 @@ ul {
 
 .gallery-item img {
     width: 100%;
-    height: 100%; /* Mengikuti tinggi card (termasuk saat span 2 baris) */
+    height: 100%; 
     min-height: 0;
     flex: 1;
     object-fit: cover;
@@ -795,9 +763,6 @@ ul {
     font-weight: 500;
 }
 
-/* =========================================
-   VISITOR GUIDE SECTION
-   ========================================= */
 .guide-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -852,9 +817,6 @@ ul {
     display: block;
 }
 
-/* =========================================
-   BACK TO TOP BUTTON
-   ========================================= */
 .back-to-top {
     position: fixed;
     bottom: 24px;
@@ -881,9 +843,6 @@ ul {
     transform: translateY(0);
 }
 
-/* =========================================
-   FOOTER
-   ========================================= */
 .footer {
     background: var(--bg-main);
     border-top: 1px solid var(--border-dark);
@@ -930,9 +889,6 @@ ul {
     font-size: 0.85rem;
 }
 
-/* =========================================
-   RESPONSIVE DESIGN (TABLET & MOBILE)
-   ========================================= */
 @media (max-width: 1120px) {
     .nav-date-pill {
         display: none;
@@ -1007,5 +963,219 @@ ul {
         flex-direction: column;
         padding: 20px 5%;
         gap: 16px;
+    }
+}
+
+.welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(255, 126, 54, 0.14) 0%, rgba(22, 18, 16, 0.98) 60%),
+        var(--bg-main);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.welcome-screen.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    pointer-events: none;
+}
+
+.welcome-inner {
+    text-align: center;
+    max-width: 680px;
+}
+
+.welcome-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-end);
+    opacity: 0;
+    transform: translateY(10px);
+    animation: welcomeFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.welcome-title {
+    margin-top: 12px;
+    font-size: clamp(1.9rem, 4.5vw, 3.1rem);
+    font-weight: 700;
+    color: var(--text-title);
+    letter-spacing: -0.02em;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: welcomeFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+.welcome-title span {
+    background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.welcome-line {
+    width: 140px;
+    height: 2px;
+    margin: 22px auto 0;
+    background: rgba(255, 179, 71, 0.18);
+    border-radius: 999px;
+    overflow: hidden;
+    opacity: 0;
+    animation: welcomeFadeUp 0.6s ease 0.35s forwards;
+}
+
+.welcome-line span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: welcomeLineSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+}
+
+@keyframes welcomeFadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes welcomeLineSweep {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2.5px;
+    width: 0%;
+    z-index: 1100;
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    box-shadow: 0 0 10px rgba(255, 179, 71, 0.45);
+    pointer-events: none;
+    transition: width 0.08s linear;
+}
+
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 140, 60, 0.075) 0%, rgba(255, 140, 60, 0) 70%);
+    pointer-events: none;
+    z-index: 5;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .cursor-glow {
+        display: none;
+    }
+}
+
+.hero-content .hero-title,
+.hero-content .hero-description {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-content.hero-ready .hero-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-content.hero-ready .hero-description {
+    opacity: 0.92;
+    transform: translateY(0);
+    transition-delay: 0.15s;
+}
+
+.reveal-item {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card:hover,
+.timeline-card:hover,
+.guide-card:hover {
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 179, 71, 0.16);
+}
+
+.guide-card {
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.guide-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-hover);
+}
+
+.card-img-wrap img {
+    transition: filter 0.4s ease;
+}
+
+.card:hover .card-img-wrap img {
+    filter: brightness(1.06) contrast(1.03);
+}
+
+.gallery-item img {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.045);
+    filter: brightness(1.05);
+}
+
+.gallery-overlay {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    transform: translateY(-3px);
+    border-color: var(--border-hover);
+}
+
+.timeline-item.in-view .timeline-dot {
+    box-shadow: 0 0 0 6px rgba(255, 179, 71, 0.16);
+    transition: box-shadow 0.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-screen,
+    .reveal-item,
+    .hero-content .hero-title,
+    .hero-content .hero-description {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
     }
 }

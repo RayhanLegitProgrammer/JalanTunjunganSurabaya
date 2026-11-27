@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const backToTop = document.getElementById('back-to-top');
     const currentDateEl = document.getElementById('current-date');
 
-    // Update tanggal otomatis sesuai hari ini
     if (currentDateEl) {
         const now = new Date();
         const formattedDate = new Intl.DateTimeFormat('id-ID', {
@@ -23,14 +22,10 @@ document.addEventListener('DOMContentLoaded', () => {
             formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
     }
 
-    // Elemen Hero Slider (Siang -> Sore / Golden Hour -> Malam)
-
-    // Elemen Hero Slider (Siang -> Sore / Golden Hour -> Malam)
     const heroSlides = document.querySelectorAll('.hero-slide');
     const timeIndicator = document.getElementById('time-indicator');
     let currentSlideIndex = 0;
 
-    // 1. Auto-Slider Background Bergerak Perlahan ke Kanan (Siang - Sore - Malam)
     if (heroSlides.length > 0) {
         setInterval(() => {
             const previousSlide = heroSlides[currentSlideIndex];
@@ -56,7 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 9000);
     }
 
-    // 1b. Slider 2 Gambar di Section Tentang (#tunjunganSlider) + Caption Dinamis
     const tunjunganSlider = document.getElementById('tunjunganSlider');
     if (tunjunganSlider) {
         const aboutSlides = tunjunganSlider.querySelectorAll('.slide-item');
@@ -96,7 +90,6 @@ document.addEventListener('DOMContentLoaded', () => {
         renderAboutSlide(aboutSlideIndex);
     }
 
-    // 2. Toggle Menu Mobile (Hamburger)
     hamburger.addEventListener('click', () => {
         navMenu.classList.toggle('open');
         hamburger.classList.toggle('active');
@@ -109,7 +102,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. Efek Navbar saat halaman di-scroll & Active Link Spy
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
             navbar.classList.add('scrolled');
@@ -132,7 +124,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Back to top button
         if (backToTop) {
             if (window.scrollY > 600) {
                 backToTop.classList.add('visible');
@@ -142,14 +133,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 4. Back to Top
     if (backToTop) {
         backToTop.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
-    // 5. Filter Interaktif untuk Bagian Kuliner & Spot Wisata
     filterButtons.forEach(button => {
         button.addEventListener('click', () => {
             filterButtons.forEach(btn => btn.classList.remove('active'));
@@ -174,7 +163,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 6. Smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
@@ -194,7 +182,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 7. Close menu on click outside
     document.addEventListener('click', (e) => {
         if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
             navMenu.classList.remove('open');
@@ -202,11 +189,110 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 8. Escape key to close menu
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             navMenu.classList.remove('open');
             hamburger.classList.remove('active');
         }
     });
+
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const heroContent = document.querySelector('.hero-content');
+
+    const revealHero = () => {
+        if (heroContent) {
+            heroContent.classList.add('hero-ready');
+        }
+    };
+
+    if (welcomeScreen) {
+        const dismissWelcome = () => {
+            if (!welcomeScreen.classList.contains('is-hidden')) {
+                welcomeScreen.classList.add('is-hidden');
+                setTimeout(revealHero, 180);
+            }
+        };
+
+        const welcomeTimer = setTimeout(dismissWelcome, 1650);
+        welcomeScreen.addEventListener('click', () => {
+            clearTimeout(welcomeTimer);
+            dismissWelcome();
+        });
+        document.addEventListener('keydown', () => {
+            clearTimeout(welcomeTimer);
+            dismissWelcome();
+        }, { once: true });
+    } else {
+        revealHero();
+    }
+
+    const scrollProgress = document.getElementById('scroll-progress');
+    const heroSliderEl = document.getElementById('hero-slider');
+
+    const updateScrollEffects = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollProgress && docHeight > 0) {
+            const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+            scrollProgress.style.width = `${pct}%`;
+        }
+        if (heroSliderEl && scrollTop < window.innerHeight) {
+            heroSliderEl.style.transform = `translate3d(0, ${scrollTop * 0.22}px, 0)`;
+        }
+    };
+
+    window.addEventListener('scroll', updateScrollEffects, { passive: true });
+    updateScrollEffects();
+
+    const revealTargets = document.querySelectorAll(
+        '.section-header, .about-text, .about-image-wrapper, .timeline-item, .card, .gallery-item, .guide-card, .guide-map'
+    );
+
+    revealTargets.forEach((el, idx) => {
+        el.classList.add('reveal-item');
+        if (el.matches('.card, .gallery-item, .guide-card')) {
+            el.style.transitionDelay = `${(idx % 3) * 80}ms`;
+        }
+    });
+
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealTargets.forEach((el) => revealObserver.observe(el));
+    } else {
+        revealTargets.forEach((el) => el.classList.add('in-view'));
+    }
+
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const glow = document.createElement('div');
+        glow.className = 'cursor-glow';
+        document.body.appendChild(glow);
+
+        let targetX = window.innerWidth / 2;
+        let targetY = window.innerHeight / 2;
+        let currentX = targetX;
+        let currentY = targetY;
+
+        document.addEventListener('mousemove', (e) => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+        }, { passive: true });
+
+        const animateGlow = () => {
+            currentX += (targetX - currentX) * 0.1;
+            currentY += (targetY - currentY) * 0.1;
+            glow.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+            requestAnimationFrame(animateGlow);
+        };
+        requestAnimationFrame(animateGlow);
+    }
 });
