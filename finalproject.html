@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Tunjungan - Jantung Sejarah & Modernitas Surabaya</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Menghubungkan ke file CSS eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="brand-group">
+                <a href="#beranda" class="brand-logo">
+                    Explore <span>Tunjungan</span>
+                </a>
+                </span>
+                <span class="nav-date-pill" id="current-date">Minggu, 22 November 2026</span>
+            </div>
+
+            <button class="hamburger" id="hamburger" aria-label="Buka Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#beranda" class="nav-link active">Beranda</a></li>
+                    <li><a href="#tentang" class="nav-link">Tentang</a></li>
+                    <li><a href="#sejarah" class="nav-link">Sejarah</a></li>
+                    <li><a href="#kuliner" class="nav-link">Kuliner & Spot</a></li>
+                    <li><a href="#galeri" class="nav-link">Galeri</a></li>
+                    <li><a href="#panduan" class="nav-link">Panduan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="hero">
+        <div class="hero-slider" id="hero-slider">
+            <div class="hero-slide active" style="background-image: url('sore_with_tunjungan.jpg');"></div>
+        </div>
+
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+            <div class="hero-top-meta">
+            </div>
+
+            <h1 class="hero-title">Explore The Heart Of <span>Surabaya</span></h1>
+            <p class="hero-description">
+                "Di antara aku, kamu, dan Tunjungan, apakah ada cerita yang ingin kita lupakan?"
+            </p>
+        </div>
+    </section>
+
+    <!-- ABOUT / OVERVIEW SECTION -->
+    <section id="tentang" class="section about-section">
+        <div class="container about-grid">
+            <div class="about-text">
+                <span class="section-subtitle">Mengenal Kawasan</span>
+                <h2 class="section-title">Jalan Tunjungan</h2>
+                <p>
+                    Jalan Tunjungan merupakan salah satu tempat wisata kota surabaya yang terletak pada pusat Kota Surabaya Kecamatan Genteng / Tegalsari, dengan kode pos 60271 dan 60275 yang menghadirkan pemandangan sunset dan city viewnya Kota Surabaya
+                </p>
+                <p>
+                    Salah satu wisata Kota Surabaya ini dapat kalian kunjungi bersama teman untuk bersenang senang atau merasakan feels romansa bersama pasangan kalian
+                </p>
+                <p>
+                    "Mau diulang ratusan kali pun tunjungan dan kamu akan selalu ada di hatiku"
+                </p>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <span class="feature-dot"></span>
+                        <span>Arsitektur Heritage Terawat</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-dot"></span>
+                        <span>Pusat Kuliner & Kopi Lokal</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-dot"></span>
+                        <span>Spot Foto & Street Art Estetik</span>
+                    </div>
+                </div>
+                <a href="#kuliner" class="btn btn-primary about-cta">
+                    <span class="btn-text">Lihat Spot Populer</span>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+
+            <div class="about-image-wrapper" id="tunjunganSlider">
+                <div class="slider-track">
+                    <div class="slide-item active" data-caption='"Kadang ia merah merekah bahagia, kadang ia hitam gelap berduka namun langit menerima apa adanya"'>
+                        <img src="tunjungan_sore_hari.jpg" alt="Nuansa Hangat Senja dan Arsitektur Jalan Tunjungan" class="about-img" loading="lazy">
+                    </div>
+
+                    <div class="slide-item" data-caption='"Akankah kamu kembali kepadaku seperti langit yang menerima senja apa adanya?"'>
+                        <img src="jalan tunjungan malam (1).jpg" alt="Gemilang Lampu Malam Jalan Tunjungan" class="about-img" loading="lazy">
+                    </div>
+                </div>
+
+                <button type="button" class="slider-btn prev-btn" aria-label="Slide sebelumnya">❮</button>
+                <button type="button" class="slider-btn next-btn" aria-label="Slide berikutnya">❯</button>
+
+                <div class="image-caption" id="dynamicCaption">"Kadang ia merah merekah bahagia, kadang ia hitam gelap berduka."</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORY SECTION -->
+    <section id="sejarah" class="section history-section">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-subtitle">sejarah jalan tunjungan</span>
+                <h2 class="section-title">Jejak Sejarah & Transformasi</h2>
+                <p class="section-desc">Perjalanan panjang Jalan Tunjungan dari masa ke masa sebagai saksi bisu perkembangan Kota Pahlawan.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item" data-side="left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="year-tag">Sejarah Satu</span>
+                        <h3>Akhir abad 18-Awal abad 19</h3>
+                        <p>Berawal sebagai jalur penghubung dari kawasan Simpang menuju Jembatan Merah sejak era 1787, lalu tumbuh pesat di awal abad ke-20 sebagai koridor antara Kota Lama dan Kota Baru serta pusat perdagangan, hotel, dan gaya hidup Surabaya</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-side="right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="year-tag">1945</span>
+                        <h3>Perobekan Bendera Hotel Yamato</h3>
+                        <p>Menjadi saksi peristiwa bersejarah Insiden Perobekan Bendera Belanda menjadi Merah Putih di Hotel Oranje/Yamato (kini Hotel Majapahit) pada September 1945.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-side="left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="year-tag">1945-2010</span>
+                        <h3>Perkembangan Pasca Kemerdekaan</h3> 
+                        <p>Jalan Tunjungan berkembang dengan adanya pusat pertokoan hotel dengan gaya arsitektur kolonial dan modern</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-side="right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="year-tag">2010-Sekarang</span>
+                        <h3>Perkembangan Dunia Industri</h3>
+                        <p>Hadirnya dunia industri seperti mall tunjungan plaza pelebaran trotoar dan museum surabaya sebagai destinasi wisata romansa di surabaya</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CULINARY & ATTRACTION SECTION -->
+    <section id="kuliner" class="section culinary-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-subtitle">Eksplorasi Rasa & Sudut Kota</span>
+                    <h2 class="section-title">Kuliner & Daya Tarik Populer</h2>
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="kuliner">Kuliner</button>
+                    <button class="filter-btn" data-filter="wisata">Spot Wisata</button>
+                </div>
+            </div>
+
+            <div class="cards-grid" id="cards-container">
+                <!-- Card 1 -->
+                <article class="card item-card" data-category="wisata">
+                    <div class="card-img-wrap">
+                        <img src="sore_with_tunjungan.jpg" alt="Kawasan Tunjungan Sore Hari" loading="lazy">
+                        <span class="card-badge">Bangunan Bersejarah</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category-tag">Wisata</span>
+                        </div>
+                        <h3>Kawasan Tunjungan & Siola</h3>
+                        <p>Ikon bangunan bersejarah dan ruangan publik Jalan Tunjungan yang membuat mata terpukau akan keindahannya</p>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="card item-card" data-category="kuliner">
+                    <div class="card-img-wrap">
+                        <img src="Ahpektunjungan.jpg" alt="Suasana Malam dan Kuliner Tunjungan" loading="lazy">
+                        <span class="card-badge">Kuliner & Malam</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category-tag">Kuliner</span>
+                        </div>
+                        <h3>Kuliner & Tempat Hangout</h3>
+                        <p>Nikmati kuliner yang ada pada JL Tunjungan seperti cafe,restoran ataupun aneka jajanan di sekitar Jalan Tunjungan</p>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="card item-card" data-category="wisata">
+                    <div class="card-img-wrap">
+                        <img src="TunjunganAestheticPagi.jpg" alt="Koridor Jalan Tunjungan Siang Hari" loading="lazy">
+                        <span class="card-badge">Spot Foto</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category-tag">Wisata</span>
+                        </div>
+                        <h3>Koridor & Arsitektur Kota</h3>
+                        <p>Menyusuri fasad bangunan lawas dan sudut trotoar yang estetik, siap bikin galeri HP cepat penuh asal tetap gantian sama pengunjung lain.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+   <!-- PHOTO GALLERY SECTION -->
+    <section id="galeri" class="section gallery-section">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-subtitle">Momen Terbaik</span>
+                <h2 class="section-title">Galeri Foto Tunjungan</h2>
+                <p class="section-desc">Kumpulan potret pesona Jalan Tunjungan dari siang hingga malam hari.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Item 1: Baris 1 (Kolom 1 & 2) -->
+                <div class="gallery-item gallery-large">
+                    <img src="potret_malam.jpg" alt="Potret Malam Tunjungan" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Potret Malam</span>
+                    </div>
+                </div>
+
+                <!-- Item 2: Baris 1 (Kolom 3) -->
+                <div class="gallery-item">
+                    <img src="pagi_with_tunjungan.jpg" alt="Siang Hari Tunjungan" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Pagi Hari</span>
+                    </div>
+                </div>
+
+                <!-- Item 3: Baris 2 (Kolom 1) -->
+                <div class="gallery-item">
+                    <img src="sore_with_tunjungan.jpg" alt="Golden Hour Tunjungan" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Sore Hari</span>
+                    </div>
+                </div>
+
+                <!-- Item 4: Baris 2 (Kolom 2) -->
+                <div class="gallery-item">
+                    <img src="malam_with_tunjungan.jpg" alt="Malam Hari Tunjungan" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Malam Hari</span>
+                    </div>
+                </div>
+
+                <!-- Item 5: Baris 2 & 3 (Kolom 3 - Memanjang ke bawah) -->
+                <div class="gallery-item gallery-tall">
+                    <img src="jalan tunjungan malam (1).jpg" alt="Malam Hari Tunjungan" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Potret Malam</span>
+                    </div>
+                </div>
+
+                <!-- Item 6: Baris 3 (Kolom 1 & 2 - Mengisi sisa ruang bawah kiri-tengah) -->
+                <div class="gallery-item gallery-large">
+                    <img src="surabaya street.jpg" alt="Potret Aesthetic Tunjungan" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Potret Aesthetic</span>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-tall">
+                    <img src="Malammm.jpg" alt="Malam Hari Tunjungan" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Aesthetic Malam</span>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-tall">
+                    <img src="TunjunganPagi.jpg" alt="Malam Hari Tunjungan" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Aesthetic Pagi</span>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-tall">
+                    <img src="Tabebuya.jpg" alt="Malam Hari Tunjungan" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Tabebuya</span>
+                    </div>
+                </div>
+    </section>
+    
+    <!-- VISITOR GUIDE SECTION -->
+    <section id="panduan" class="section guide-section">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-subtitle">Informasi Pengunjung</span>
+                <h2 class="section-title">Panduan Berkunjung ke Jalan Tunjungan</h2>
+                <p class="section-desc">Bagi wisatawan dari luar Surabaya, lokasi Jalan Tunjungan sangat strategis di pusat kota dan mudah dijangkau berbagai moda transportasi.</p>
+            </div>
+
+            <div class="guide-layout">
+                <div class="guide-cards">
+                    <div class="guide-card">
+                        <div class="guide-card-number">01</div>
+                        <div>
+                            <strong>Akses Transportasi</strong>
+                            <p>Dapat Menggunakan <em>Suroboyo Bus</em> ataupun transportasi sendiri.</p>
+                        </div>
+                    </div>
+                    <div class="guide-card">
+                        <div class="guide-card-number">02</div>
+                        <div>
+                            <strong>Waktu Terbaik</strong>
+                            <p>Sore menjelang malam agar dapat merasakan sunset view dan city light view.</p>
+                        </div>
+                    </div>
+                    <div class="guide-card">
+                        <div class="guide-card-number">03</div>
+                        <div>
+                            <strong>Tips Wisata</strong>
+                            <p>Menggunakan alas kaki senyaman mungkin dan bersama teman atau pasangan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guide-map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.6168043848547!2d112.73760681744384!3d-7.2619859!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f9640dbfffff%3A0x52779e49bbbee831!2sJl.%20Tunjungan%2C%20Genteng%2C%20Kec.%20Genteng%2C%20Surabaya%2C%20Jawa%20Timur!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+                        width="100%"
+                        height="100%"
+                        style="border:0; min-height: 380px;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Lokasi Jalan Tunjungan di Google Maps">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button class="back-to-top" id="back-to-top" aria-label="Kembali ke atas">↑</button>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="#beranda" class="brand-logo">Explore <span>Tunjungan</span></a>
+                <p>Media informasi digital untuk mengenalkan sejarah, budaya, dan pesona wisata Jalan Tunjungan Surabaya kepada masyarakat luas.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi Cepat</h4>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#sejarah">Sejarah</a></li>
+                    <li><a href="#kuliner">Kuliner & Spot</a></li>
+                    <li><a href="#galeri">Galeri</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Kritik & Saran dapat menghubungi</h4>
+                <ul>
+                    <li><a href="#">Nomor Telepon : 0811-338-884</a></li>
+                    <li><a href="#">Gmail : mediacenter@surabaya.go.id</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2026 Tugas Akhir Workshop Desain Web — Eksplorasi Jalan Tunjungan, Surabaya.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Menghubungkan ke file JavaScript eksternal -->
+    <script src="script.js"></script>
+</body>
+</html>
