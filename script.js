@@ -22,34 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
             formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
     }
 
-    const heroSlides = document.querySelectorAll('.hero-slide');
-    const timeIndicator = document.getElementById('time-indicator');
-    let currentSlideIndex = 0;
-
-    if (heroSlides.length > 0) {
-        setInterval(() => {
-            const previousSlide = heroSlides[currentSlideIndex];
-            currentSlideIndex = (currentSlideIndex + 1) % heroSlides.length;
-            const nextSlide = heroSlides[currentSlideIndex];
-
-            nextSlide.classList.remove('active');
-            void nextSlide.offsetWidth;
-            nextSlide.classList.add('active');
-
-            setTimeout(() => {
-                previousSlide.classList.remove('active');
-            }, 2200);
-
-            if (timeIndicator) {
-                const timeLabel = nextSlide.getAttribute('data-time');
-                timeIndicator.style.opacity = '0';
-                setTimeout(() => {
-                    timeIndicator.textContent = timeLabel;
-                    timeIndicator.style.opacity = '1';
-                }, 400);
-            }
-        }, 9000);
-    }
+    // Background Hero statis (tanpa auto-slider / animasi geser)
 
     const tunjunganSlider = document.getElementById('tunjunganSlider');
     if (tunjunganSlider) {

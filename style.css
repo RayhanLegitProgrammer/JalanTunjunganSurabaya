@@ -252,16 +252,6 @@ ul {
 
 .hero-slide.active {
     opacity: 1;
-    animation: panRightSlow 11s linear forwards;
-}
-
-@keyframes panRightSlow {
-    0% {
-        transform: translateX(0%) scale(1.04);
-    }
-    100% {
-        transform: translateX(10%) scale(1.06);
-    }
 }
 
 .hero-overlay {
