@@ -161,6 +161,11 @@
                     <span class="section-subtitle">Eksplorasi Rasa & Sudut Kota</span>
                     <h2 class="section-title">Kuliner & Daya Tarik Populer</h2>
                 </div>
+                <div class="filter-buttons" role="group" aria-label="Filter Kuliner dan Spot">
+                    <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+                    <button type="button" class="filter-btn" data-filter="wisata">Wisata</button>
+                    <button type="button" class="filter-btn" data-filter="kuliner">Kuliner</button>
+                </div>
             </div>
 
             <div class="cards-grid" id="cards-container">
@@ -307,16 +312,48 @@
                 </div>
 
                 <div class="guide-map">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.6168043848547!2d112.73760681744384!3d-7.2619859!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f9640dbfffff%3A0x52779e49bbbee831!2sJl.%20Tunjungan%2C%20Genteng%2C%20Kec.%20Genteng%2C%20Surabaya%2C%20Jawa%20Timur!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
-                        width="100%"
-                        height="100%"
-                        style="border:0; min-height: 380px;"
-                        allowfullscreen=""
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                        title="Lokasi Jalan Tunjungan di Google Maps">
-                    </iframe>
+                    <div class="guide-map-tabs" role="tablist" aria-label="Opsi Peta dan Laporan">
+                        <button type="button" class="guide-tab-btn active" data-guide-tab="peta" role="tab" aria-selected="true">Peta</button>
+                        <button type="button" class="guide-tab-btn" data-guide-tab="laporkan" role="tab" aria-selected="false">Laporkan</button>
+                    </div>
+
+                    <div class="guide-tab-panel" id="guide-panel-peta">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.6168043848547!2d112.73760681744384!3d-7.2619859!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f9640dbfffff%3A0x52779e49bbbee831!2sJl.%20Tunjungan%2C%20Genteng%2C%20Kec.%20Genteng%2C%20Surabaya%2C%20Jawa%20Timur!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+                            width="100%"
+                            height="100%"
+                            style="border:0; min-height: 360px;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Lokasi Jalan Tunjungan di Google Maps">
+                        </iframe>
+                    </div>
+
+                    <div class="guide-tab-panel" id="guide-panel-laporkan" style="display: none;">
+                        <form class="guide-report-form" id="guide-report-form">
+                            <div class="report-field">
+                                <label for="report-name">Nama Pelapor</label>
+                                <input type="text" id="report-name" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+                            </div>
+                            <div class="report-field">
+                                <label for="report-complaint">Keluhan</label>
+                                <textarea id="report-complaint" name="keluhan" rows="3" placeholder="Tuliskan keluhan atau kendala di kawasan Jalan Tunjungan..." required></textarea>
+                            </div>
+                            <div class="report-row">
+                                <div class="report-field">
+                                    <label for="report-date">Tanggal</label>
+                                    <input type="date" id="report-date" name="tanggal" required>
+                                </div>
+                                <div class="report-field">
+                                    <label for="report-time">Jam</label>
+                                    <input type="time" id="report-time" name="jam" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary report-submit-btn">Kirim Laporan</button>
+                            <div class="report-feedback" id="report-feedback" style="display: none;"></div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
@@ -355,6 +392,23 @@
         </div>
     </footer>
 
+    <!-- LIGHTBOX GALERI (jQuery) -->
+    <div class="lightbox-modal" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Foto Galeri">
+        <div class="lightbox-dialog">
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup">&times;</button>
+            <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Foto sebelumnya">&#10094;</button>
+            <div class="lightbox-media-wrap">
+                <img src="" alt="" id="lightbox-img" class="lightbox-img">
+            </div>
+            <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Foto berikutnya">&#10095;</button>
+            <div class="lightbox-footer">
+                <span class="lightbox-caption" id="lightbox-caption"></span>
+                <span class="lightbox-counter" id="lightbox-counter"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src="script.js"></script>
 </body>
 </html>

@@ -268,4 +268,146 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         requestAnimationFrame(animateGlow);
     }
+
+    // 13. Fitur Interaktif jQuery (Filter Kartu, Lightbox Galeri, Smooth Scroll)
+    if (typeof window.jQuery !== 'undefined') {
+        const $ = window.jQuery;
+
+        // Filter Kuliner & Spot Wisata dengan transisi jQuery
+        $('.filter-btn').off('click').on('click', function () {
+            const $btn = $(this);
+            const filter = $btn.data('filter');
+
+            $('.filter-btn').removeClass('active');
+            $btn.addClass('active');
+
+            const $cards = $('.item-card');
+            $cards.stop(true, true).fadeOut(160).promise().done(function () {
+                $cards.each(function () {
+                    const $card = $(this);
+                    if (filter === 'all' || $card.data('category') === filter) {
+                        $card.fadeIn(220);
+                    }
+                });
+            });
+        });
+
+        // Lightbox Galeri Foto dengan jQuery
+        const $galleryItems = $('.gallery-item');
+        const $lightbox = $('#gallery-lightbox');
+        const $lightboxImg = $('#lightbox-img');
+        const $lightboxCaption = $('#lightbox-caption');
+        const $lightboxCounter = $('#lightbox-counter');
+        let currentGalleryIdx = 0;
+
+        function openLightbox(index) {
+            if ($galleryItems.length === 0) return;
+            currentGalleryIdx = (index + $galleryItems.length) % $galleryItems.length;
+            const $item = $galleryItems.eq(currentGalleryIdx);
+            const src = $item.find('img').attr('src') || '';
+            const alt = $item.find('img').attr('alt') || '';
+            const label = $item.find('.gallery-overlay span').text().trim() || alt;
+
+            $lightboxImg.stop(true, true).fadeOut(100, function () {
+                $lightboxImg.attr({ src, alt }).fadeIn(180);
+            });
+            $lightboxCaption.text(label);
+            $lightboxCounter.text(`${currentGalleryIdx + 1} / ${$galleryItems.length}`);
+
+            if (!$lightbox.is(':visible')) {
+                $lightbox.css('display', 'flex').hide().fadeIn(220);
+            }
+        }
+
+        function closeLightbox() {
+            $lightbox.fadeOut(180);
+        }
+
+        $galleryItems.on('click', function () {
+            openLightbox($galleryItems.index(this));
+        });
+
+        $('#lightbox-prev').on('click', function (e) {
+            e.stopPropagation();
+            openLightbox(currentGalleryIdx - 1);
+        });
+
+        $('#lightbox-next').on('click', function (e) {
+            e.stopPropagation();
+            openLightbox(currentGalleryIdx + 1);
+        });
+
+        $('#lightbox-close').on('click', closeLightbox);
+
+        $lightbox.on('click', function (e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        $(document).on('keydown.lightbox', function (e) {
+            if (!$lightbox.is(':visible')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') openLightbox(currentGalleryIdx - 1);
+            if (e.key === 'ArrowRight') openLightbox(currentGalleryIdx + 1);
+        });
+
+        // Toggle Peta & Form Laporkan pada Panduan Berkunjung (jQuery)
+        $('.guide-tab-btn').on('click', function () {
+            const $btn = $(this);
+            const targetTab = $btn.data('guide-tab');
+
+            if ($btn.hasClass('active')) return;
+
+            $('.guide-tab-btn').removeClass('active').attr('aria-selected', 'false');
+            $btn.addClass('active').attr('aria-selected', 'true');
+
+            const $petaPanel = $('#guide-panel-peta');
+            const $laporkanPanel = $('#guide-panel-laporkan');
+
+            if (targetTab === 'peta') {
+                $laporkanPanel.stop(true, true).fadeOut(150, function () {
+                    $petaPanel.stop(true, true).fadeIn(200);
+                });
+            } else {
+                // Isi otomatis tanggal & jam saat ini jika masih kosong
+                const now = new Date();
+                if (!$('#report-date').val()) {
+                    const yyyy = now.getFullYear();
+                    const mm = String(now.getMonth() + 1).padStart(2, '0');
+                    const dd = String(now.getDate()).padStart(2, '0');
+                    $('#report-date').val(`${yyyy}-${mm}-${dd}`);
+                }
+                if (!$('#report-time').val()) {
+                    const hh = String(now.getHours()).padStart(2, '0');
+                    const min = String(now.getMinutes()).padStart(2, '0');
+                    $('#report-time').val(`${hh}:${min}`);
+                }
+
+                $petaPanel.stop(true, true).fadeOut(150, function () {
+                    $laporkanPanel.stop(true, true).fadeIn(200);
+                });
+            }
+        });
+
+        $('#guide-report-form').on('submit', function (e) {
+            e.preventDefault();
+            const nama = $.trim($('#report-name').val());
+            const keluhan = $.trim($('#report-complaint').val());
+            const tanggal = $('#report-date').val();
+            const jam = $('#report-time').val();
+
+            if (!nama || !keluhan || !tanggal || !jam) return;
+
+            $('#report-feedback')
+                .stop(true, true)
+                .hide()
+                .html(
+                    `Terima kasih, <strong>${$('<div>').text(nama).html()}</strong>. Laporan keluhan Anda untuk tanggal <strong>${tanggal}</strong> pukul <strong>${jam}</strong> telah dicatat.`
+                )
+                .fadeIn(220);
+
+            this.reset();
+        });
+    }
 });
